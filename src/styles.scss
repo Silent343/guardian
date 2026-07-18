@@ -1,0 +1,114 @@
+@use '@angular/material' as mat;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// ── Design tokens (fuente de verdad, también en tailwind.config) ────────
+:root {
+  --g-ink: #0E1117;
+  --g-surface: #161B24;
+  --g-surface-2: #1E2530;
+  --g-line: #2A3340;
+  --g-signal: #34E1C4;
+  --g-signal-dim: #1B7F71;
+  --g-warn: #F6B24B;
+  --g-alert: #FF5470;
+  --g-text-hi: #EAF0F6;
+  --g-text-dim: #93A0B4;
+}
+
+// ── Tema Angular Material M3 (oscuro) ───────────────────────────────────
+html {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$cyan-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: (
+      brand-family: '"Space Grotesk", sans-serif',
+      plain-family: '"IBM Plex Sans", sans-serif',
+    ),
+    density: 0,
+  ));
+
+  // Sobrescribir tokens de Material con nuestra paleta
+  --mat-sys-primary: var(--g-signal);
+  --mat-sys-background: var(--g-ink);
+  --mat-sys-surface: var(--g-surface);
+  --mat-sys-on-surface: var(--g-text-hi);
+  --mat-sys-error: var(--g-alert);
+}
+
+// ── Base ────────────────────────────────────────────────────────────────
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--g-ink);
+  color: var(--g-text-hi);
+  font-family: 'IBM Plex Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-mono, .telemetry {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+// ── Scrollbar sutil ─────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--g-ink); }
+::-webkit-scrollbar-thumb {
+  background: var(--g-line);
+  border-radius: 6px;
+  border: 2px solid var(--g-ink);
+}
+::-webkit-scrollbar-thumb:hover { background: #3a4656; }
+
+// ── Utilidades del design system ────────────────────────────────────────
+.g-panel {
+  background: var(--g-surface);
+  border: 1px solid var(--g-line);
+  border-radius: 14px;
+}
+
+.g-panel-2 {
+  background: var(--g-surface-2);
+  border: 1px solid var(--g-line);
+  border-radius: 12px;
+}
+
+// Eyebrow: etiqueta pequeña en mono con tracking (estructura = información)
+.g-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--g-text-dim);
+}
+
+// ── Accesibilidad: focus visible y reduced motion ───────────────────────
+:focus-visible {
+  outline: 2px solid var(--g-signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Leaflet en tema oscuro
+.leaflet-container { background: var(--g-surface-2); }
+.leaflet-tile { filter: brightness(0.75) invert(0) contrast(1.1); }
